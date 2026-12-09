@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лаб 12 · Сугалааны дугаар шалгагч</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><strong>Веб зохиомж · Лаб 12</strong><a href="../index.html">Лабораторийн жагсаалт</a></div></header>
+<main class="wrap">
+  <h1>Сугалааны дугаар шалгагч</h1>
+  <section class="panel" aria-labelledby="input-heading">
+    <h2 id="input-heading">Дугаар оруулах</h2>
+    <form id="lottery">
+      <label class="field">Сугалааны дугаарууд
+        <textarea name="numbers" rows="4" required aria-describedby="tip">123456, 800001, 800002, 800003, 800004</textarea>
+      </label>
+      <small id="tip">Таслал, зай эсвэл мөр шилжилтээр тусгаарлана. Дугаар бүр 6 цифртэй.</small>
+      <label class="field">Зэрэг шалгах дээд тоо
+        <input type="number" name="limit" min="1" max="20" value="3" required>
+      </label>
+      <div class="actions"><button id="check">Шалгах</button><button type="button" id="cancel" disabled>Цуцлах</button></div>
+    </form>
+    <p id="feedback" class="status" role="status"></p>
+    <div id="results" aria-busy="false">
+      <table><caption>Шалгалтын үр дүн</caption><thead><tr><th scope="col">Дугаар</th><th scope="col">Төлөв</th><th scope="col">Тайлбар</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Хугацааны туршилт</h2>
+    <button type="button" id="benchmark">5 дугаараар хэмжих</button>
+    <p id="benchmark-status" role="status"></p>
+    <table><caption>Онолын ба хэмжсэн хугацаа</caption><thead><tr><th scope="col">Хүсэлтийн хязгаар</th><th scope="col">Онолын</th><th scope="col">Хэмжсэн</th></tr></thead><tbody id="benchmark-results"></tbody></table>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

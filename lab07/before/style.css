@@ -1,0 +1,281 @@
+/* ===== Лаб 06: CSS3 animation, transform, custom properties, multimedia ===== */
+
+/* ----- 5. Custom property: design token + dark mode ----- */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --text: #212121;
+  --primary: #1565c0;
+  --primary-dark: #0d47a1;
+  --border: #cfd8dc;
+  --radius: 10px;
+  --speed: 0.3s;
+}
+
+[data-theme="dark"] {
+  --bg: #121820;
+  --surface: #1e2733;
+  --text: #eceff1;
+  --primary: #64b5f6;
+  --primary-dark: #1e2733;
+  --border: #37474f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background var(--speed), color var(--speed);
+}
+
+/* ----- Толгой хэсэг ----- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 14px 24px;
+}
+
+[data-theme="dark"] .site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 24px;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background var(--speed);
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.btn {
+  padding: 8px 16px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+
+[data-theme="dark"] .btn {
+  color: #0b1220;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+:focus-visible {
+  outline: 3px solid #ffb300;
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h2 {
+  color: var(--primary);
+}
+
+/* ----- 1. Gallery: transition + transform (hover ба focus) ----- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gallery-item {
+  /* 3. @keyframes + animation-delay + --i (stagger) */
+  animation: fade-up 0.6s ease both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+
+.gallery-item a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--speed);
+}
+
+.gallery-item a:hover,
+.gallery-item a:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-item a:hover img,
+.gallery-item a:focus-visible img {
+  transform: scale(1.08);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----- 2. 3D flip card: perspective, preserve-3d, backface-visibility ----- */
+.flip-card {
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+  perspective: 1000px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.flip-front img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flip-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  background: var(--surface);
+  transform: rotateY(180deg);
+}
+
+.flip-back h3 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+/* ----- 6. Video, iframe ----- */
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+iframe {
+  height: 360px;
+}
+
+.site-footer {
+  text-align: center;
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 14px;
+  margin-top: 30px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 800px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    flex-direction: column;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ----- 4. prefers-reduced-motion: хөдөлгөөнийг хязгаарлах ----- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

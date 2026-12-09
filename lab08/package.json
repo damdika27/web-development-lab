@@ -1,0 +1,11 @@
+{
+  "name": "web-lab08",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i tailwind.css -o dist/tailwind.min.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.13",
+    "tailwindcss": "4.1.13"
+  }
+}

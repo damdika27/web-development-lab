@@ -1,0 +1,8 @@
+{
+  "name": "web-laboratory-works",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test lab10/tests/lab10.test.js lab12/tests/run-tests.js"
+  }
+}

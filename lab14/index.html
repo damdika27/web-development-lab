@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лаб 14 · PHP зургийн цомог</title>
+  <link rel="stylesheet" href="/shared/style.css">
+</head>
+<body>
+<header><div class="wrap"><strong>Веб зохиомж · Лаб 14</strong><a href="/lab14/submit.php">Зураг бүртгэх</a></div></header>
+<main class="wrap">
+  <h1>PHP зургийн цомог</h1>
+  <p id="notice" role="status"></p>
+  <form class="panel" id="filters">
+    <div class="grid">
+      <label class="field">Хайх <input name="q" type="search"></label>
+      <label class="field">Ангилал <select name="category"><option value="">Бүгд</option><option value="nature">Байгаль</option><option value="city">Хот</option></select></label>
+      <label class="field">Эрэмбэ <select name="sort"><option value="date">Шинэ огноо</option><option value="likes">Олон like</option><option value="title">Нэр</option></select></label>
+    </div>
+    <div><button>Шүүх</button></div>
+  </form>
+  <p id="count" class="status" role="status"></p>
+  <section class="grid" id="gallery" aria-label="Зургийн цомог"></section>
+  <div class="actions panel" id="pagination">
+    <button type="button" data-step="-1">Өмнөх</button><span id="page"></span><button type="button" data-step="1">Дараах</button>
+  </div>
+</main>
+<script type="module" src="/lab14/app.js"></script>
+</body>
+</html>

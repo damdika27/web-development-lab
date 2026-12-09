@@ -1,0 +1,26 @@
+/* ----- 6. Video, iframe ----- */
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+iframe {
+  height: 360px;
+}
+
+.portal-footer {
+  text-align: center;
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 14px;
+  margin-top: 30px;
+}
+
+.portal-footer p {
+  margin: 0;
+}
+

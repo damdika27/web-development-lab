@@ -1,0 +1,16 @@
+:root { --brand: #1555a3; }
+.btn-brand {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #103c76;
+  --bs-btn-hover-border-color: #103c76;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #103c76;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: #103c76;
+  --bs-btn-focus-shadow-rgb: 21, 85, 163;
+}
+.card-img-top { aspect-ratio: 4 / 3; object-fit: cover; height: auto; }
+.feedback { max-width: 36rem; }
+#theme { --bs-btn-color: var(--bs-body-color); }

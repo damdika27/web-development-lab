@@ -1,0 +1,3 @@
+table caption { text-align: left; font-weight: 700; margin-block: .75rem .35rem; }
+#results { overflow-x: auto; }
+#results td:first-child { overflow-wrap: anywhere; }

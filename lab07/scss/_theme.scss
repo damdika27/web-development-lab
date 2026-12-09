@@ -1,0 +1,16 @@
+@use "sass:map";
+@use "tokens" as *;
+
+:root {
+  @each $name, $value in $light {
+    --#{$name}: #{$value};
+  }
+  --radius: #{map.get($radii, default)};
+  --speed: 0.3s;
+}
+
+[data-theme="dark"] {
+  @each $name, $value in $dark {
+    --#{$name}: #{$value};
+  }
+}

@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@source "./tailwind.html";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --color-brand: #1555a3;
+}

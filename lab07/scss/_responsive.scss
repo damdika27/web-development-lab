@@ -1,0 +1,33 @@
+@use "mixins" as *;
+
+/* ----- Responsive ----- */
+@include respond(tablet) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include respond(phone) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-header {
+    flex-direction: column;
+  }
+
+  .portal-header__nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ----- 4. prefers-reduced-motion: хөдөлгөөнийг хязгаарлах ----- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

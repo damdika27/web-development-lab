@@ -1,0 +1,8 @@
+[role="tab"][aria-selected="false"] { background: #fff; color: #154c8e; }
+[role="tab"][aria-selected="true"] { background: #154c8e; color: #fff; }
+[role="tab"] { margin-block: .2rem; }
+dialog { width: min(42rem, 100% - 2rem); max-height: 90vh; border: 1px solid #62788f; border-radius: .8rem; background: #fff; color: #152439; }
+dialog::backdrop { background: rgb(9 22 43 / .8); }
+dialog figure { margin: 1rem 0 0; }
+dialog img { display: block; width: 100%; height: min(53vh, 28rem); object-fit: contain; }
+dialog figcaption { margin-top: .5rem; }

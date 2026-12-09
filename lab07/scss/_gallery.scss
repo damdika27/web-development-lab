@@ -1,0 +1,53 @@
+/* ----- 1. Gallery: transition + transform (hover ба focus) ----- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gallery__item {
+  /* 3. @keyframes + animation-delay + --i (stagger) */
+  animation: fade-up 0.6s ease both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+
+.gallery__item a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+
+.gallery__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--speed);
+}
+
+.gallery__item a:hover,
+.gallery__item a:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.gallery__item a:hover img,
+.gallery__item a:focus-visible img {
+  transform: scale(1.08);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

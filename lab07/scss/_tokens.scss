@@ -1,0 +1,11 @@
+$light: (
+  bg: #f4f6fa, surface: #ffffff, text: #212121, primary: #1565c0,
+  primary-dark: #0d47a1, border: #cfd8dc
+);
+$dark: (
+  bg: #121820, surface: #1e2733, text: #eceff1, primary: #64b5f6,
+  primary-dark: #1e2733, border: #37474f
+);
+$radii: (default: 10px, nav: 6px);
+$breakpoints: (tablet: 800px, phone: 500px);
+$spacing: (1: 4px, 2: 8px, 3: 12px, 4: 16px);

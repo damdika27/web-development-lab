@@ -1,0 +1,11 @@
+{
+  "name": "web-lab07",
+  "private": true,
+  "scripts": {
+    "build": "sass --style=compressed --no-source-map scss/main.scss dist/style.min.css",
+    "watch": "sass --watch scss/main.scss dist/style.min.css"
+  },
+  "devDependencies": {
+    "sass": "1.89.2"
+  }
+}

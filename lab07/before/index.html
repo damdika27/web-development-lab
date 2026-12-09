@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаборатори 06: Зургийн цомог портал</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="logo">
+      <!-- Inline SVG: утга агуулсан дүрс (role="img" + title) -->
+      <svg class="logo-icon" role="img" aria-labelledby="logo-title" viewBox="0 0 24 24" width="28" height="28">
+        <title id="logo-title">Зургийн аппарат</title>
+        <path d="M9 4l-1.5 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9zm3 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="currentColor"/>
+      </svg>
+      Зургийн цомог
+    </h1>
+    <nav>
+      <ul class="nav">
+        <li><a href="#gallery">Цомог</a></li>
+        <li><a href="#flip">Карт</a></li>
+        <li><a href="#media">Видео</a></li>
+        <li><a href="#map">Газрын зураг</a></li>
+      </ul>
+    </nav>
+    <!-- Theme товч (script.js) -->
+    <button id="theme-toggle" class="btn" type="button" aria-pressed="false">Харанхуй горим</button>
+  </header>
+
+  <main class="container">
+    <!-- 1. Gallery: hover / focus эффект + stagger animation -->
+    <section id="gallery">
+      <h2>Зургийн цомог</h2>
+      <ul class="gallery">
+        <li class="gallery-item" style="--i:0"><a href="img/photo1.jpg"><img src="img/photo1.jpg" alt="Цомгийн зураг 1" width="800" height="600" loading="lazy"></a></li>
+        <li class="gallery-item" style="--i:1"><a href="img/photo2.jpg"><img src="img/photo2.jpg" alt="Цомгийн зураг 2" width="800" height="600" loading="lazy"></a></li>
+        <li class="gallery-item" style="--i:2"><a href="img/photo3.jpg"><img src="img/photo3.jpg" alt="Цомгийн зураг 3" width="800" height="600" loading="lazy"></a></li>
+        <li class="gallery-item" style="--i:3"><a href="img/photo4.jpg"><img src="img/photo4.jpg" alt="Цомгийн зураг 4" width="800" height="600" loading="lazy"></a></li>
+        <li class="gallery-item" style="--i:4"><a href="img/photo5.jpg"><img src="img/photo5.jpg" alt="Цомгийн зураг 5" width="800" height="600" loading="lazy"></a></li>
+        <li class="gallery-item" style="--i:5"><a href="img/photo6.jpg"><img src="img/photo6.jpg" alt="Цомгийн зураг 6" width="800" height="600" loading="lazy"></a></li>
+      </ul>
+    </section>
+
+    <!-- 2. 3D flip card -->
+    <section id="flip">
+      <h2>3D эргэдэг карт</h2>
+      <div class="flip-card" id="flip-card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <img src="img/photo1.jpg" alt="Картын урд тал: зураг 1" width="800" height="600">
+          </div>
+          <div class="flip-face flip-back">
+            <h3>Зураг 1</h3>
+            <p>Картын ар тал: зургийн тайлбар энд харагдана.</p>
+          </div>
+        </div>
+      </div>
+      <button id="flip-btn" class="btn" type="button" aria-controls="flip-card" aria-pressed="false">Эргүүлэх</button>
+    </section>
+
+    <!-- 3. Video, track, iframe -->
+    <section id="media">
+      <h2>Видео</h2>
+      <video controls preload="metadata" poster="img/photo1.jpg" width="640">
+        <source src="video/clip.webm" type="video/webm">
+        <source src="video/clip.mp4" type="video/mp4">
+        <track kind="subtitles" src="video/clip.mn.vtt" srclang="mn" label="Монгол" default>
+        Таны хөтөч видео тоглуулахыг дэмжихгүй байна.
+      </video>
+    </section>
+
+    <section id="map">
+      <h2>Газрын зураг</h2>
+      <iframe
+        title="Улаанбаатар хотын газрын зураг"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=106.85%2C47.88%2C106.95%2C47.94&amp;layer=mapnik"
+        width="640" height="360"
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin"
+        referrerpolicy="no-referrer"></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Веб зохиомж хичээл. Бүх эрх хуулиар хамгаалагдсан.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

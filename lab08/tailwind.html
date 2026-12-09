@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Зургийн цомгийг үзэж, санал хүсэлтийн маягтыг бөглөнө.">
+  <title>Лаб 08 · Зургийн цомог</title>
+  <link rel="stylesheet" href="dist/tailwind.min.css">
+</head>
+<body class="bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-50">
+<header class="border-b border-slate-400 bg-white dark:bg-slate-900">
+  <nav class="mx-auto max-w-5xl px-4 flex flex-wrap items-center gap-4 py-3" aria-label="Үндсэн цэс">
+    <a class="text-lg font-bold" href="#top">Зургийн цомог</a>
+    <a class="underline" href="#gallery">Цомог</a>
+    <a class="underline" href="#feedback">Санал хүсэлт</a>
+    <button type="button" id="theme" aria-pressed="false" class="ml-auto rounded-lg border px-3 py-2">Харанхуй горим</button>
+  </nav>
+</header>
+<main id="top" class="mx-auto max-w-5xl px-4 py-8">
+  <h1 class="mb-6 text-4xl font-bold">Зургийн цомог</h1>
+  <section id="gallery">
+    <h2 class="mb-4 text-2xl font-semibold">Зургууд</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900" data-photo-card>
+        <img class="aspect-[4/3] w-full object-cover" src="../shared/img/photo1.jpg" alt="Өглөөний туяа" width="800" height="600">
+        <div class="p-4"><h3 class="text-lg font-semibold">Өглөөний туяа</h3><p>Улаанбаатар</p></div>
+      </article>
+      <article class="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900" data-photo-card>
+        <img class="aspect-[4/3] w-full object-cover" src="../shared/img/photo2.jpg" alt="Уулын бараа" width="800" height="600">
+        <div class="p-4"><h3 class="text-lg font-semibold">Уулын бараа</h3><p>Төв</p></div>
+      </article>
+      <article class="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900" data-photo-card>
+        <img class="aspect-[4/3] w-full object-cover" src="../shared/img/photo3.jpg" alt="Нуурын эрэг" width="800" height="600">
+        <div class="p-4"><h3 class="text-lg font-semibold">Нуурын эрэг</h3><p>Хөвсгөл</p></div>
+      </article>
+      <article class="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900" data-photo-card>
+        <img class="aspect-[4/3] w-full object-cover" src="../shared/img/photo4.jpg" alt="Хотын орой" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Хотын орой</h3><p>Улаанбаатар</p></div>
+      </article>
+      <article class="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900" data-photo-card>
+        <img class="aspect-[4/3] w-full object-cover" src="../shared/img/photo5.jpg" alt="Хөндийн жим" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Хөндийн жим</h3><p>Архангай</p></div>
+      </article>
+      <article class="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900" data-photo-card>
+        <img class="aspect-[4/3] w-full object-cover" src="../shared/img/photo6.jpg" alt="Тэнгэрийн хаяа" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Тэнгэрийн хаяа</h3><p>Өмнөговь</p></div>
+      </article>
+    </div>
+  </section>
+  <section id="feedback" class="mt-10 max-w-xl">
+    <h2 class="mb-4 text-2xl font-semibold">Санал хүсэлт</h2>
+    <form id="feedback-form" class="grid gap-4">
+      <div class="grid gap-1">
+        <label for="name" class="font-medium">Нэр</label>
+        <input id="name" name="name" type="text" required class="rounded-lg border border-slate-500 p-2">
+      </div>
+      <div class="grid gap-1">
+        <label for="email" class="font-medium">Имэйл</label>
+        <input id="email" name="email" type="email" required class="rounded-lg border border-slate-500 p-2">
+      </div>
+      <div class="grid gap-1">
+        <label for="message" class="font-medium">Санал хүсэлт</label>
+        <textarea id="message" name="message" required minlength="10" rows="3" class="rounded-lg border border-slate-500 p-2"></textarea>
+      </div>
+      <button class="justify-self-start rounded-lg bg-brand px-4 py-2 font-semibold text-white hover:bg-blue-900">Илгээх</button>
+      <p id="status" class="min-h-6" role="status"></p>
+    </form>
+  </section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

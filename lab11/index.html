@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Цомгийн зургийг ангилж, хайж, гарын товчлуураар томруулж үзнэ.">
+  <title>Лаб 11 · Интерактив зургийн цомог</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><strong>Веб зохиомж · Лаб 11</strong><a href="../index.html">Лабораторийн жагсаалт</a></div></header>
+<main class="wrap">
+  <h1>Интерактив зургийн цомог</h1>
+  <div class="panel">
+    <label class="field" for="search">Зураг хайх</label>
+    <input id="search" type="search" placeholder="Нэр эсвэл газар" aria-describedby="echo">
+    <p id="echo" class="status"></p>
+    <p id="like-count" role="status">Таалагдсан зураг: 0</p>
+  </div>
+  <div role="tablist" aria-label="Зургийн ангилал" class="actions">
+    <button type="button" id="tab-all" role="tab" aria-controls="gallery" aria-selected="true" data-tab="all">Бүх зураг</button>
+    <button type="button" id="tab-nature" role="tab" aria-controls="gallery" aria-selected="false" tabindex="-1" data-tab="nature">Байгаль</button>
+    <button type="button" id="tab-city" role="tab" aria-controls="gallery" aria-selected="false" tabindex="-1" data-tab="city">Хот</button>
+    <button type="button" id="tab-liked" role="tab" aria-controls="gallery" aria-selected="false" tabindex="-1" data-tab="liked">Таалагдсан</button>
+  </div>
+  <section id="gallery" role="tabpanel" aria-labelledby="tab-all" tabindex="0" class="panel">
+    <p id="result-count" role="status"></p>
+    <div id="photos" class="grid"></div>
+  </section>
+  <dialog id="lightbox" aria-labelledby="caption">
+    <div class="actions">
+      <button type="button" data-step="-1" aria-label="Өмнөх зураг">← Өмнөх</button>
+      <button type="button" data-step="1" aria-label="Дараах зураг">Дараах →</button>
+      <button type="button" id="close-dialog" autofocus>Хаах</button>
+    </div>
+    <figure><img id="large-image" alt=""><figcaption id="caption" aria-live="polite"></figcaption></figure>
+  </dialog>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

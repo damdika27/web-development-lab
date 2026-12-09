@@ -1,0 +1,97 @@
+@use "sass:map";
+@use "tokens" as *;
+@use "functions" as *;
+@use "mixins" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background var(--speed), color var(--speed);
+}
+
+/* ----- Толгой хэсэг ----- */
+.portal-header {
+  @include flex-center(row, space-between);
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 14px 24px;
+}
+
+[data-theme="dark"] .portal-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.portal-header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: rem(24px);
+}
+
+.portal-header__nav {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.portal-header__nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: map.get($radii, nav);
+  transition: background var(--speed);
+}
+
+.portal-header__nav a:hover,
+.portal-header__nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.portal-button {
+  padding: 8px 16px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: contrast(map.get($light, primary));
+  font-size: rem(15px);
+  cursor: pointer;
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+
+[data-theme="dark"] .portal-button {
+  color: contrast(map.get($dark, primary));
+}
+
+.portal-button:hover,
+.portal-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+:focus-visible {
+  outline: 3px solid #ffb300;
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h2 {
+  color: var(--primary);
+}
+

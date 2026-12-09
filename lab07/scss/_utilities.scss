@@ -1,0 +1,7 @@
+@use "tokens" as *;
+
+@each $size, $gap in $spacing {
+  .u-gap-#{$size} {
+    gap: $gap;
+  }
+}

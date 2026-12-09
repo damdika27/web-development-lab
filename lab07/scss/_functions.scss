@@ -1,0 +1,18 @@
+@use "sass:color";
+@use "sass:math";
+
+@function rem($pixels) {
+  @return math.div($pixels, 16px) * 1rem;
+}
+
+@function contrast($background) {
+  $brightness: math.div(
+    color.channel($background, "red", $space: rgb) * 299 +
+    color.channel($background, "green", $space: rgb) * 587 +
+    color.channel($background, "blue", $space: rgb) * 114, 1000
+  );
+  @if $brightness >= 145 {
+    @return #0b1220;
+  }
+  @return #fff;
+}
