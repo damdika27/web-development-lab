@@ -1,0 +1,225 @@
+/* ===== Лаб 03: HTML формыг CSS-ээр загварчлах ===== */
+
+/* 5. Өнгө, фонтын тогтмол систем */
+:root {
+  --primary: #1565c0;
+  --primary-dark: #0d47a1;
+  --accent: #e53935;
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --text: #212121;
+  --border: #b0bec5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ----- Толгой хэсэг, навигаци ----- */
+.site-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 20px 30px;
+}
+
+.site-title {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list li {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+.nav-list a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 720px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* ----- 2. Class сонгогч: гарчиг ----- */
+.form-title {
+  color: var(--primary-dark);
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 8px;
+}
+
+/* ----- Формын бүлэг (fieldset) ----- */
+.group {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.group-title {
+  padding: 0 10px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ----- 2. Class сонгогч: талбар ----- */
+.field {
+  position: relative; /* badge, tooltip-ийн суурь */
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* 3. Box model: padding, border, border-radius, margin */
+.input {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  background: #fff;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* radio, checkbox бүлэг */
+.choices label {
+  display: inline;
+  font-weight: 400;
+  margin-right: 14px;
+}
+
+/* ----- 4. position: relative / absolute — badge ----- */
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+/* ----- 4. position: relative / absolute — tooltip ----- */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  margin-top: 6px;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: help;
+}
+
+.tooltip-text {
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  padding: 8px 10px;
+  background: var(--text);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  visibility: hidden;
+}
+
+.tooltip:hover .tooltip-text,
+.tooltip:focus .tooltip-text {
+  visibility: visible;
+}
+
+/* ----- 2. Class сонгогч: товчнууд ----- */
+.btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  margin-right: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: #cfd8dc;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: #b0bec5;
+}
+
+/* ----- Жагсаалт, хүснэгт ----- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th {
+  background: var(--primary);
+  color: #fff;
+}
+
+.site-footer {
+  background: var(--primary-dark);
+  color: #fff;
+  text-align: center;
+  padding: 14px;
+  margin-top: 40px;
+}

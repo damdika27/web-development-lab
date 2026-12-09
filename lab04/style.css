@@ -1,0 +1,136 @@
+/* ===== Лаб 04: Flexbox ба Grid layout ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #212121;
+  line-height: 1.5;
+}
+
+/* ----- Хуудасны ерөнхий layout: CSS Grid ----- */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 260px;      /* main + sidebar */
+  grid-template-areas:
+    "header  header"
+    "content sidebar"
+    "footer  footer";
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.site-header  { grid-area: header; }
+.content      { grid-area: content; }
+.sidebar      { grid-area: sidebar; }
+.site-footer  { grid-area: footer; }
+
+/* ----- Header + Navigation: Flexbox ----- */
+.site-header {
+  display: flex;
+  justify-content: space-between;   /* лого зүүн, цэс баруун */
+  align-items: center;              /* босоо тэнхлэгт голлуулна */
+  background: #1565c0;
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 10px;
+}
+
+.logo {
+  margin: 0;
+  font-size: 26px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ----- Үндсэн агуулга: Grid, 3 багана ----- */
+.section-title {
+  margin-top: 0;
+  color: #0d47a1;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #cfd8dc;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #1565c0;
+}
+
+/* ----- Sidebar ----- */
+.sidebar {
+  background: #fff;
+  border: 1px solid #cfd8dc;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #0d47a1;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eceff1;
+}
+
+.sidebar a {
+  color: #1565c0;
+  text-decoration: none;
+}
+
+/* ----- Footer: Flexbox-оор голлуулсан ----- */
+.site-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0d47a1;
+  color: #fff;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.site-footer p {
+  margin: 0;
+}
